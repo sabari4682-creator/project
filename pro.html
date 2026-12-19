@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>Megthiran Intern Companion</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5fa;
+            color: #1e293b
+        }
+
+        button {
+            cursor: pointer;
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 15px;
+            background: #4f46e5;
+            color: white
+        }
+
+        button:hover {
+            opacity: .85
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: white
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: bold
+        }
+
+        h2 {
+            margin-bottom: 18px
+        }
+
+        h3 {
+            margin-bottom: 12px
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .login-screen {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #111827, #3730a3);
+            padding: 20px
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px
+        }
+
+        .login-box h1 {
+            color: #4338ca;
+            margin-bottom: 10px
+        }
+
+        .login-box p {
+            color: #64748b;
+            margin-bottom: 18px
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #111827;
+            color: white;
+            padding: 20px;
+            flex-shrink: 0
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: bold;
+            margin: 10px 0 25px
+        }
+
+        .nav {
+            width: 100%;
+            display: block;
+            text-align: left;
+            background: transparent;
+            color: #cbd5e1;
+            margin: 5px 0;
+            padding: 12px
+        }
+
+        .nav.active,
+        .nav:hover {
+            background: #3730a3;
+            color: white
+        }
+
+        .main {
+            flex: 1;
+            padding: 25px;
+            min-width: 0
+        }
+
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #00000008;
+            margin-bottom: 15px
+        }
+
+        .stat {
+            font-size: 30px;
+            color: #4f46e5;
+            font-weight: bold;
+            margin-top: 12px
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 13px
+        }
+
+        .section {
+            display: none
+        }
+
+        .section.active {
+            display: block
+        }
+
+        .task {
+            padding: 14px 0;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .task:last-child {
+            border: 0
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: #94a3b8
+        }
+
+        .small {
+            padding: 7px 10px;
+            font-size: 12px
+        }
+
+        .green {
+            background: #059669
+        }
+
+        .red {
+            background: #dc2626
+        }
+
+        .gray {
+            background: #64748b
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #e0e7ff;
+            color: #3730a3;
+            font-size: 12px
+        }
+
+        .chat {
+            height: 290px;
+            overflow: auto;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px
+        }
+
+        .msg {
+            background: #e0e7ff;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 8px 0;
+            max-width: 85%
+        }
+
+        .me {
+            background: #d1fae5;
+            margin-left: auto
+        }
+
+        .actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .row>* {
+            flex: 1
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #e5e7eb;
+            margin: 15px 0
+        }
+
+        @media(max-width:700px) {
+            .app {
+                display: block
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 12px
+            }
+
+            .logo {
+                margin: 5px 0 12px
+            }
+
+            .nav {
+                display: inline-block;
+                width: auto;
+                padding: 9px;
+                font-size: 12px
+            }
+
+            .main {
+                padding: 15px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION -->
+    <div class="login-screen" id="auth">
+        <div class="login-box">
+            <h1>Megthiran Intern</h1>
+            <p>All-in-One Intern Companion Application</p>
+
+            <div id="loginForm">
+                <label>Email</label>
+                <input id="email" type="email" placeholder="Enter email">
+                <label>Password</label>
+                <input id="password" type="password" placeholder="Enter password">
+                <button style="width:100%" onclick="login()">Login</button>
+                <p style="margin-top:15px">New user? <a href="#" onclick="registerView()">Register here</a></p>
+                <p class="muted">Admin demo: admin@gmail.com / admin123</p>
+            </div>
+
+            <div id="registerForm" class="hidden">
+                <label>Full Name</label>
+                <input id="regName" placeholder="Enter your name">
+                <label>Email</label>
+                <input id="regEmail" type="email" placeholder="Enter email">
+                <label>Password</label>
+                <input id="regPassword" type="password" placeholder="Minimum 6 characters">
+                <button style="width:100%" onclick="register()">Create Account</button>
+                <p style="margin-top:15px"><a href="#" onclick="loginView()">Back to Login</a></p>
+            </div>
+            <p id="authMessage"></p>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION -->
+    <div class="app hidden" id="application">
+
+        <aside class="sidebar">
+            <div class="logo">MEGTHIRAN INTERN</div>
+            <button class="nav active" onclick="openTab('dashboard',this)">🏠 Dashboard</button>
+            <button class="nav" onclick="openTab('tasks',this)">📋 Task Management</button>
+            <button class="nav admin-only" onclick="openTab('users',this)">👥 User Management</button>
+            <button class="nav" onclick="openTab('forms',this)">📝 Project Submission</button>
+            <button class="nav" onclick="openTab('api',this)">🌐 REST API</button>
+            <button class="nav" onclick="openTab('offline',this)">📴 Offline & Sync</button>
+            <button class="nav" onclick="openTab('ai',this)">🤖 AI Assistant</button>
+            <button class="nav" onclick="openTab('testing',this)">🚀 Testing & Release</button>
+            <button class="nav" onclick="logout()">🚪 Logout</button>
+        </aside>
+
+        <main class="main">
+
+            <div class="top">
+                <div>
+                    <h2 id="welcome">Dashboard</h2>
+                    <p class="muted" id="profile"></p>
+                </div>
+                <span class="badge" id="network">Online</span>
+            </div>
+
+            <!-- DASHBOARD -->
+            <section class="section active" id="dashboard">
+                <h2>Dashboard Overview</h2>
+                <div class="grid">
+                    <div class="card">
+                        <p>Total Tasks</p>
+                        <div class="stat" id="total">0</div>
+                    </div>
+                    <div class="card">
+                        <p>Completed</p>
+                        <div class="stat" id="completed">0</div>
+                    </div>
+                    <div class="card">
+                        <p>Pending</p>
+                        <div class="stat" id="pending">0</div>
+                    </div>
+                    <div class="card">
+                        <p>Projects</p>
+                        <div class="stat" id="projects">0</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Welcome to Megthiran Intern Companion!</h3>
+                    <p class="muted">Manage your internship activities in one place. Track tasks, submit projects,
+                        access API data, work offline and use the assistant.</p>
+                    <hr>
+                    <h3>Recent Activities</h3>
+                    <div id="recent"></div>
+                </div>
+            </section>
+
+            <!-- TASK MANAGEMENT -->
+            <section class="section" id="tasks">
+                <h2>Task Management</h2>
+                <div class="card">
+                    <h3>Create Task</h3>
+                    <label>Task Name</label>
+                    <input id="taskName" placeholder="Enter task name">
+                    <div class="row">
+                        <div>
+                            <label>Deadline</label>
+                            <input id="deadline" type="date">
+                        </div>
+                        <div>
+                            <label>Priority</label>
+                            <select id="priority">
+                                <option>Low</option>
+                                <option selected>Medium</option>
+                                <option>High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="addTask()">+ Add Task</button>
+                </div>
+                <div class="card">
+                    <h3>My Tasks</h3>
+                    <input id="taskSearch" placeholder="Search tasks..." oninput="renderTasks()">
+                    <div id="taskList"></div>
+                </div>
+            </section>
+
+            <!-- USERS -->
+            <section class="section" id="users">
+                <h2>User Management</h2>
+                <div class="card">
+                    <h3>Registered Accounts</h3>
+                    <div id="userList"></div>
+                </div>
+            </section>
+
+            <!-- PROJECT FORMS -->
+            <section class="section" id="forms">
+                <h2>Interactive Project Submission</h2>
+                <div class="card">
+                    <form id="submissionForm">
+                        <label>Student Name</label>
+                        <input id="student" required placeholder="Your name">
+                        <label>Project Title</label>
+                        <input id="projectTitle" required placeholder="Project title">
+                        <label>Project Description</label>
+                        <textarea id="description" required rows="4" placeholder="Project details"></textarea>
+                        <label>Submission Status</label>
+                        <select id="status">
+                            <option>In Progress</option>
+                            <option>Completed</option>
+                            <option>Pending Review</option>
+                        </select>
+                        <button type="submit">Submit Project</button>
+                    </form>
+                    <p id="submitMessage"></p>
+                </div>
+                <div class="card">
+                    <h3>Submitted Projects</h3>
+                    <div id="submissionList"></div>
+                </div>
+            </section>
+
+            <!-- REST API -->
+            <section class="section" id="api">
+                <h2>REST API Integration</h2>
+                <div class="card">
+                    <p class="muted">Fetch demonstration data from a public REST API.</p>
+                    <br>
+                    <button onclick="fetchAPI()">Fetch API Data</button>
+                    <button class="gray" onclick="fetchAPI()">Refresh Data</button>
+                    <p id="apiMessage" style="margin:15px 0"></p>
+                    <div id="apiResults"></div>
+                </div>
+            </section>
+
+            <!-- OFFLINE -->
+            <section class="section" id="offline">
+                <h2>Offline-first Storage and Synchronization</h2>
+                <div class="card">
+                    <h3>Connection Status</h3>
+                    <p id="offlineMessage">Checking network...</p>
+                    <hr>
+                    <h3>Local Storage</h3>
+                    <p class="muted">Tasks and submissions are saved in your browser using localStorage.</p>
+                    <br>
+                    <button onclick="exportBackup()" class="green">Export Backup</button>
+                    <button onclick="requestNotification()" class="gray">Enable Notifications</button>
+                    <button onclick="syncData()">Sync Pending Data</button>
+                    <p id="syncMessage" style="margin-top:15px"></p>
+                </div>
+            </section>
+
+            <!-- AI ASSISTANT -->
+            <section class="section" id="ai">
+                <h2>AI Project Assistant</h2>
+                <div class="card">
+                    <p class="muted">Internship project guidance assistant. This is a local demo; connect a secure AI
+                        backend for actual AI responses.</p>
+                    <div class="chat" id="chat">
+                        <div class="msg">Hello! Welcome. Ask me about tasks, projects, APIs or internship activities.
+                        </div>
+                    </div>
+                    <input id="question" placeholder="Ask something..." onkeydown="if(event.key==='Enter')askAI()">
+                    <button onclick="askAI()">Send Message</button>
+                </div>
+            </section>
+
+            <!-- TESTING -->
+            <section class="section" id="testing">
+                <h2>Application Testing and Release</h2>
+                <div class="card">
+                    <h3>System Health Checks</h3>
+                    <div id="testResults"></div>
+                    <br>
+                    <button onclick="runTests()">Run Application Tests</button>
+                    <hr>
+                    <h3>Release Information</h3>
+                    <p>Application: Megthiran Intern Companion</p>
+                    <p>Version: 1.0.0</p>
+                    <p>Platform: Responsive Web Application</p>
+                    <p>Storage: Browser Local Storage</p>
+                    <p>Build Status: Development Demo</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // DATABASE
+        const read = (key, def) => {
+            try { return JSON.parse(localStorage.getItem(key)) ?? def }
+            catch { return def }
+        };
+        const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+        let users = read("meg_users", [
+            { name: "Administrator", email: "admin@gmail.com", password: "admin123", role: "Admin" }
+        ]);
+        let tasks = read("meg_tasks", []);
+        let submissions = read("meg_submissions", []);
+        let activities = read("meg_activities", []);
+        let currentUser = null;
+
+        // AUTHENTICATION
+        function loginView() {
+            document.getElementById("loginForm").classList.remove("hidden");
+            document.getElementById("registerForm").classList.add("hidden");
+        }
+        function registerView() {
+            document.getElementById("loginForm").classList.add("hidden");
+            document.getElementById("registerForm").classList.remove("hidden");
+        }
+        function register() {
+            const name = document.getElementById("regName").value.trim();
+            const email = document.getElementById("regEmail").value.trim().toLowerCase();
+            const password = document.getElementById("regPassword").value;
+            const msg = document.getElementById("authMessage");
+
+            if (!name || !email || password.length < 6) {
+                msg.style.color = "red";
+                msg.textContent = "Please enter valid details. Password must contain 6 characters.";
+                return;
+            }
+            if (users.some(u => u.email === email)) {
+                msg.style.color = "red";
+                msg.textContent = "Email already exists.";
+                return;
+            }
+            users.push({ name, email, password, role: "Intern" });
+            write("meg_users", users);
+            msg.style.color = "green";
+            msg.textContent = "Registration successful. Login now.";
+            loginView();
+        }
+        function login() {
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (!user) {
+                document.getElementById("authMessage").textContent = "Invalid login details.";
+                return;
+            }
+            currentUser = user;
+            document.getElementById("auth").classList.add("hidden");
+            document.getElementById("application").classList.remove("hidden");
+            document.getElementById("welcome").textContent = "Welcome, " + user.name;
+            document.getElementById("profile").textContent = user.email + " | " + user.role;
+            document.querySelectorAll(".admin-only").forEach(el => {
+                el.classList.toggle("hidden", user.role !== "Admin");
+            });
+            refreshAll();
+        }
+        function logout() {
+            currentUser = null;
+            document.getElementById("application").classList.add("hidden");
+            document.getElementById("auth").classList.remove("hidden");
+            document.getElementById("password").value = "";
+        }
+
+        // NAVIGATION
+        function openTab(id, btn) {
+            if (id === "users" && currentUser.role !== "Admin") return;
+            document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            document.querySelectorAll(".nav").forEach(n => n.classList.remove("active"));
+            btn.classList.add("active");
+            if (id === "users") renderUsers();
+            if (id === "testing") runTests();
+            if (id === "tasks") renderTasks();
+            if (id === "forms") renderSubmissions();
+        }
+
+        // SAFE HTML
+        function safe(v) {
+            return String(v).replace(/[&<>"']/g, c => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[c]));
+        }
+
+        // ACTIVITY
+        function logActivity(text) {
+            activities.unshift({ text, date: new Date().toLocaleString() });
+            activities = activities.slice(0, 10);
+            write("meg_activities", activities);
+            renderRecent();
+        }
+
+        // DASHBOARD
+        function refreshAll() {
+            renderTasks();
+            renderUsers();
+            renderSubmissions();
+            renderRecent();
+            updateStats();
+        }
+        function updateStats() {
+            document.getElementById("total").textContent = tasks.length;
+            document.getElementById("completed").textContent = tasks.filter(t => t.done).length;
+            document.getElementById("pending").textContent = tasks.filter(t => !t.done).length;
+            document.getElementById("projects").textContent = submissions.length;
+        }
+        function renderRecent() {
+            document.getElementById("recent").innerHTML = activities.map(a =>
+                `<div class="task"><span>${safe(a.text)}</span><small>${safe(a.date)}</small></div>`
+            ).join("") || "<p class='muted'>No recent activities.</p>";
+        }
+
+        // TASK MANAGEMENT
+        function addTask() {
+            const title = document.getElementById("taskName").value.trim();
+            const deadline = document.getElementById("deadline").value;
+            const priority = document.getElementById("priority").value;
+            if (!title) return alert("Enter a task name.");
+
+            tasks.push({
+                id: Date.now(),
+                title, deadline, priority,
+                done: false,
+                owner: currentUser.email
+            });
+            write("meg_tasks", tasks);
+            document.getElementById("taskName").value = "";
+            logActivity("New task created: " + title);
+            renderTasks();
+            updateStats();
+        }
+        function renderTasks() {
+            const query = (document.getElementById("taskSearch")?.value || "").toLowerCase();
+            const visible = tasks.filter(t =>
+                (currentUser.role === "Admin" || t.owner === currentUser.email) &&
+                t.title.toLowerCase().includes(query)
+            );
+            document.getElementById("taskList").innerHTML = visible.map(t => `
+ <div class="task">
+ <div>
+ <b class="${t.done ? "done" : ""}">${safe(t.title)}</b><br>
+ <small>${safe(t.priority)} priority | Deadline: ${safe(t.deadline || "Not set")}</small>
+ </div>
+ <div class="actions">
+ <button class="small green" onclick="toggleTask(${t.id})">${t.done ? "Undo" : "Complete"}</button>
+ <button class="small" onclick="editTask(${t.id})">Edit</button>
+ <button class="small red" onclick="deleteTask(${t.id})">Delete</button>
+ </div>
+ </div>`).join("") || "<p>No tasks available.</p>";
+            updateStats();
+        }
+        function toggleTask(id) {
+            tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+            write("meg_tasks", tasks);
+            logActivity("Task status updated.");
+            renderTasks();
+        }
+        function editTask(id) {
+            const task = tasks.find(t => t.id === id);
+            const title = prompt("Edit task name:", task.title);
+            if (title === null || !title.trim()) return;
+            task.title = title.trim();
+            write("meg_tasks", tasks);
+            logActivity("Task edited: " + task.title);
+            renderTasks();
+        }
+        function deleteTask(id) {
+            if (!confirm("Delete this task?")) return;
+            tasks = tasks.filter(t => t.id !== id);
+            write("meg_tasks", tasks);
+            logActivity("Task deleted.");
+            renderTasks();
+        }
+
+        // USER MANAGEMENT
+        function renderUsers() {
+            document.getElementById("userList").innerHTML = users.map((u, i) => `
+ <div class="task">
+ <span><b>${safe(u.name)}</b><br><small>${safe(u.email)}</small></span>
+ <span class="badge">${safe(u.role)}</span>
+ ${currentUser.role === "Admin" && u.email !== currentUser.email ?
+                    `<button class="small" onclick="changeRole(${i})">Change Role</button>` : ""}
+ </div>`).join("");
+        }
+        function changeRole(i) {
+            users[i].role = users[i].role === "Admin" ? "Intern" : "Admin";
+            write("meg_users", users);
+            renderUsers();
+        }
+
+        // PROJECT SUBMISSIONS
+        document.getElementById("submissionForm").addEventListener("submit", e => {
+            e.preventDefault();
+            const item = {
+                id: Date.now(),
+                name: document.getElementById("student").value.trim(),
+                title: document.getElementById("projectTitle").value.trim(),
+                description: document.getElementById("description").value.trim(),
+                status: document.getElementById("status").value,
+                owner: currentUser.email,
+                date: new Date().toLocaleString()
+            };
+            submissions.push(item);
+            write("meg_submissions", submissions);
+            e.target.reset();
+            document.getElementById("submitMessage").textContent = "Project submitted successfully!";
+            logActivity("Project submitted: " + item.title);
+            renderSubmissions();
+            updateStats();
+        });
+        function renderSubmissions() {
+            const list = submissions.filter(s => currentUser.role === "Admin" || s.owner === currentUser.email);
+            document.getElementById("submissionList").innerHTML = list.map(s => `
+ <div class="task">
+ <div><b>${safe(s.title)}</b><br>
+ <small>${safe(s.name)} | ${safe(s.status)}</small><br>
+ <small>${safe(s.description)}</small></div>
+ <span class="badge">${safe(s.date)}</span>
+ </div>`).join("") || "<p>No submissions yet.</p>";
+        }
+
+        // REST API
+        async function fetchAPI() {
+            const status = document.getElementById("apiMessage");
+            const output = document.getElementById("apiResults");
+            status.textContent = "Loading data...";
+            output.innerHTML = "";
+            try {
+                const response = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=8");
+                if (!response.ok) throw new Error("API error: " + response.status);
+                const data = await response.json();
+                status.textContent = "API data successfully loaded.";
+                output.innerHTML = data.map(item => `
+  <div class="task">
+  <div><b>${safe(item.title)}</b><br>
+  <small>${safe(item.body)}</small></div>
+  </div>`).join("");
+            } catch (error) {
+                status.textContent = "Unable to load API: " + error.message;
+            }
+        }
+
+        // OFFLINE AND NOTIFICATIONS
+        function updateNetwork() {
+            const online = navigator.onLine;
+            document.getElementById("network").textContent = online ? "Online" : "Offline";
+            document.getElementById("offlineMessage").textContent =
+                online ? "Internet connected. Local data is available." : "Offline mode active. Your saved local data is available.";
+        }
+        window.addEventListener("online", updateNetwork);
+        window.addEventListener("offline", updateNetwork);
+
+        function exportBackup() {
+            const data = { tasks, submissions, activities };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "megthiran-backup.json";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        async function requestNotification() {
+            if (!("Notification" in window)) {
+                alert("Notifications are not supported.");
+                return;
+            }
+            const permission = await Notification.requestPermission();
+            if (permission === "granted") {
+                new Notification("Megthiran Intern", { body: "Notifications enabled successfully!" });
+            } else alert("Notification permission not granted.");
+        }
+        function syncData() {
+            if (!navigator.onLine) {
+                document.getElementById("syncMessage").textContent = "Offline. Data is safely stored locally.";
+                return;
+            }
+            document.getElementById("syncMessage").textContent =
+                "Demo sync checked. Connect a backend to synchronize data across devices.";
+        }
+
+        // AI ASSISTANT DEMO
+        function askAI() {
+            const input = document.getElementById("question");
+            const question = input.value.trim();
+            if (!question) return;
+            const chat = document.getElementById("chat");
+            chat.innerHTML += `<div class="msg me">${safe(question)}</div>`;
+            let answer = "I can guide you through your internship application.";
+            if (/task/i.test(question)) answer = "Open Task Management to create, edit, complete and delete tasks.";
+            else if (/api/i.test(question)) answer = "Open REST API to fetch data from the demonstration API.";
+            else if (/offline/i.test(question)) answer = "Your application saves data in local browser storage when offline.";
+            else if (/project|submit/i.test(question)) answer = "Use Project Submission to submit your project details.";
+            else if (/login|account/i.test(question)) answer = "Use your registered account to sign in. Contact your administrator for account access.";
+            else if (/test|release/i.test(question)) answer = "Open Testing & Release to run application health checks.";
+            chat.innerHTML += `<div class="msg">${answer}</div>`;
+            input.value = "";
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        // TESTING
+        function runTests() {
+            const checks = [
+                ["User records", Array.isArray(users)],
+                ["Task records", Array.isArray(tasks)],
+                ["Submission records", Array.isArray(submissions)],
+                ["Local storage", typeof localStorage !== "undefined"],
+                ["Network detection", typeof navigator.onLine === "boolean"],
+                ["Application session", !!currentUser]
+            ];
+            document.getElementById("testResults").innerHTML = checks.map(([name, pass]) => `
+ <div class="task">${name}<span class="badge">${pass ? "PASS" : "CHECK"}</span></div>`
+            ).join("");
+        }
+
+        // INITIALIZATION
+        function initialize() {
+            write("meg_users", users);
+            write("meg_tasks", tasks);
+            write("meg_submissions", submissions);
+            updateNetwork();
+        }
+        initialize();
+    </script>
+</body>
+
+</html>
